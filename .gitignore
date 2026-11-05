@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Chroma 
+
+chroma_db/
+chroma_db_v2/
+
+

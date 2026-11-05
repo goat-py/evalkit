@@ -108,4 +108,4 @@ request.
 
 ## License
 
-[MIT](LICENSE) © 2026 Your Name
+[MIT](LICENSE) © 2026 Nikita K.

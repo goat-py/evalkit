@@ -1,0 +1,40 @@
+# EvalKit-Lite demo config: OpenRouter judge (free tier).
+# Run `python examples/rag_demo.py` first to build the two Chroma indices.
+# Then: export OPENROUTER_API_KEY=sk-or-... && evalkit run --config examples/eval-demo.yaml
+
+name: "FastAPI docs: chunk-256 vs chunk-512"   # Title of the run, shown in reports.
+
+dataset:
+  path: examples/qa-demo.jsonl          # Questions: {query, relevant_ids, answer} per line.
+  corpus_path: examples/corpus.jsonl    # Documents: {id, text} per line; used to build judge context.
+  # limit: 5                            # Optional: only use the first N questions.
+
+baseline:                               # The reference version.
+  name: chunk-256                       # Label shown in reports.
+  adapter: chroma                       # One of: chroma, faiss, callable.
+  path: ./chroma_db                     # Chroma persist directory created by rag_demo.py.
+  collection: docs                      # Chroma collection name.
+  embedding_model: BAAI/bge-small-en-v1.5   # fastembed model; must match the one used for indexing.
+
+candidate:                              # The version under test.
+  name: chunk-512
+  adapter: chroma
+  path: ./chroma_db_v2
+  collection: docs
+  embedding_model: BAAI/bge-small-en-v1.5
+
+judge:
+  provider: openrouter                  # openrouter, ollama, or mock (offline tests).
+  model: nvidia/nemotron-3-ultra-550b-a55b:free   # Free OpenRouter model used as the judge.
+  api_key_env: OPENROUTER_API_KEY       # Environment variable holding your API key.
+  # base_url: https://openrouter.ai/api/v1   # Override only for proxies or compatible servers.
+  max_rpm: 10                           # Requests per minute (free tier allows about 20); also concurrency.
+  max_rpd: 50                           # Requests per day (free OpenRouter accounts: about 50); 0 disables the cap.
+  max_attempts: 4                       # Attempts per judge call (first try plus 3 retries).
+  backoff_base: 2.0                     # Exponential backoff base in seconds (1s, 2s, 4s...).
+  timeout: 60.0                         # HTTP timeout per request, in seconds.
+
+metrics:
+  k: 3                                  # Cut-off for hit rate@k, MRR@k and the judge's context size.
+  faithfulness: true                    # Set to false to skip the LLM judge entirely.
+  verdict_tolerance: 0.01               # Deltas smaller than this are reported as "same".

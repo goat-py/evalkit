@@ -1,0 +1,40 @@
+# EvalKit-Lite demo config: local Ollama judge, no API key needed.
+# Run `python examples/rag_demo.py` first, then `ollama pull llama3.2`, then:
+#   evalkit run --config examples/eval-demo-ollama.yaml
+# In Docker Compose, judge.base_url is overridden by the OLLAMA_HOST environment variable.
+
+name: "FastAPI docs: chunk-256 vs chunk-512 (Ollama judge)"   # Title shown in reports.
+
+dataset:
+  path: examples/qa-demo.jsonl          # Questions: {query, relevant_ids, answer} per line.
+  corpus_path: examples/corpus.jsonl    # Documents: {id, text} per line; used to build judge context.
+  # limit: 5                            # Optional: only use the first N questions.
+
+baseline:                               # The reference version.
+  name: chunk-256                       # Label shown in reports.
+  adapter: chroma                       # One of: chroma, faiss, callable.
+  path: ./chroma_db                     # Chroma persist directory created by rag_demo.py.
+  collection: docs                      # Chroma collection name.
+  embedding_model: BAAI/bge-small-en-v1.5   # fastembed model; must match the one used for indexing.
+
+candidate:                              # The version under test.
+  name: chunk-512
+  adapter: chroma
+  path: ./chroma_db_v2
+  collection: docs
+  embedding_model: BAAI/bge-small-en-v1.5
+
+judge:
+  provider: ollama                      # Local judge served by Ollama.
+  model: llama3.2                       # Run `ollama pull llama3.2` once.
+  # base_url: http://localhost:11434    # Defaults to $OLLAMA_HOST, then http://localhost:11434.
+  max_rpm: 0                            # 0 = no rate limit (local server); concurrency falls back to 8.
+  max_rpd: 0                            # 0 = no daily cap.
+  max_attempts: 3                       # Attempts per judge call.
+  backoff_base: 2.0                     # Exponential backoff base in seconds.
+  timeout: 180.0                        # Local models can be slow on first load; be generous.
+
+metrics:
+  k: 3                                  # Cut-off for hit rate@k, MRR@k and the judge's context size.
+  faithfulness: true                    # Set to false to skip the LLM judge entirely.
+  verdict_tolerance: 0.01               # Deltas smaller than this are reported as "same".

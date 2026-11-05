@@ -1,0 +1,47 @@
+# Demo that needs no API keys: a local Ollama judge plus the EvalKit-Lite CLI.
+#
+#   docker compose up --build
+#
+# The first run pulls the llama3.2 model (about 2 GB) and downloads the embedding model.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    # Start the server, wait until it answers, pull the judge model, then keep serving.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        server_pid=$$!
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull llama3.2
+        wait $$server_pid
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      # Healthy only once the model has been pulled.
+      test: ["CMD-SHELL", "ollama show llama3.2 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 90
+      start_period: 20s
+
+  evalkit:
+    build: .
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+    volumes:
+      - ./examples:/app/examples
+      - fastembed-cache:/cache/fastembed
+    # Build the two demo indices, then compare them with the Ollama config.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - python examples/rag_demo.py && evalkit run --config examples/eval-demo-ollama.yaml
+
+volumes:
+  ollama-data:
+  fastembed-cache:

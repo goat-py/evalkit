@@ -1,0 +1,31 @@
+"""Generate one API reference page per module in src/evalkit (run by mkdocs-gen-files)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import mkdocs_gen_files
+
+SRC = Path("src")
+nav = mkdocs_gen_files.Nav()
+
+for path in sorted((SRC / "evalkit").rglob("*.py")):
+    module_path = path.relative_to(SRC).with_suffix("")
+    parts = tuple(module_path.parts)
+    doc_path = path.relative_to(SRC).with_suffix(".md")
+    full_doc_path = Path("api") / doc_path
+
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+        doc_path = doc_path.with_name("index.md")
+        full_doc_path = full_doc_path.with_name("index.md")
+    if not parts:
+        continue
+
+    nav[parts] = doc_path.as_posix()
+    with mkdocs_gen_files.open(full_doc_path, "w") as handle:
+        handle.write(f"::: {'.'.join(parts)}\n")
+    mkdocs_gen_files.set_edit_path(full_doc_path, path)
+
+with mkdocs_gen_files.open("api/SUMMARY.md", "w") as handle:
+    handle.writelines(nav.build_literate_nav())

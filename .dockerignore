@@ -1,0 +1,41 @@
+# Version control and CI
+.git
+.github
+.gitignore
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Docs and tests are not needed at runtime
+docs/
+site/
+tests/
+mkdocs.yml
+scripts/
+
+# Local data and secrets
+chroma_db*/
+.evalkit_cache/
+report.html
+.env
+.env.*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

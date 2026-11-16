@@ -1,7 +1,10 @@
 # Use OpenRouter
 
 [OpenRouter](https://openrouter.ai) gives one API key access to many models, including free
-ones. EvalKit-Lite uses `nvidia/nemotron-3-super-120b-a12b:free` as its default judge.
+ones. EvalKit-Lite uses `nvidia/nemotron-3-ultra-550b-a55b:free` as its default judge. Free model
+names on OpenRouter change over time (the previous default was retired and returned HTTP 404), so
+check [openrouter.ai/models](https://openrouter.ai/models) before your first run and update
+`judge.model` if the slug is gone.
 
 ## Get a key
 

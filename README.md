@@ -66,20 +66,20 @@ evalkit run --config examples/eval-demo.yaml   # 3. compare them
 No API key? Use Ollama instead: `ollama pull llama3.2`, then run
 `evalkit run --config examples/eval-demo-ollama.yaml`.
 
-Expected output (numbers will differ on your machine):
+Example output from a real run (latency and judge scores will differ on your machine):
 
 ```text
-                  chunk-256 vs chunk-512
-┏━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
-┃ Metric      ┃ Baseline ┃ Candidate ┃ Delta   ┃ Verdict ┃
-┡━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
-│ Hit rate@3  │ 0.750    │ 0.917     │ +0.167  │ better  │
-│ MRR@3       │ 0.667    │ 0.833     │ +0.167  │ better  │
-│ Faithfulness│ 0.842    │ 0.908     │ +0.067  │ better  │
-│ Latency p50 │ 18.2 ms  │ 17.9 ms   │ -0.3 ms │ same    │
-│ Latency p95 │ 24.1 ms  │ 23.0 ms   │ -1.1 ms │ same    │
-└─────────────┴──────────┴───────────┴─────────┴─────────┘
-Candidate is better on 3 of 5 metrics, worse on 0.
+                   chunk-256 vs chunk-512
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃ Metric       ┃ Baseline ┃ Candidate ┃    Delta ┃ Verdict ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│ Hit rate@3   │    0.917 │     0.917 │   +0.000 │ same    │
+│ MRR@3        │    0.778 │     0.764 │   -0.014 │ worse   │
+│ Faithfulness │    0.875 │     0.875 │   +0.000 │ same    │
+│ Latency p50  │   7.1 ms │    7.3 ms │  +0.1 ms │ same    │
+│ Latency p95  │  30.3 ms │   15.2 ms │ -15.1 ms │ better  │
+└──────────────┴──────────┴───────────┴──────────┴─────────┘
+Candidate is better on 1 of 5 metrics, worse on 1.
 ```
 
 Use `--output html --html-path report.html` for a shareable page or `--output json` for scripts.
@@ -108,4 +108,4 @@ request.
 
 ## License
 
-[MIT](LICENSE) © 2026 Nikita K.
+[MIT](LICENSE) © 2026 Your Name

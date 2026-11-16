@@ -29,7 +29,7 @@ class OpenRouterJudge:
 
     Args:
         api_key: OpenRouter API key.
-        model: Model slug, for example ``nvidia/nemotron-3-super-120b-a12b:free``.
+        model: Model slug, for example ``nvidia/nemotron-3-ultra-550b-a55b:free``.
         base_url: API base URL without a trailing slash.
         timeout: Per-request timeout in seconds.
     """

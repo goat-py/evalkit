@@ -30,7 +30,7 @@ candidate:
 
 judge:
   provider: openrouter
-  model: nvidia/nemotron-3-super-120b-a12b:free
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   api_key_env: OPENROUTER_API_KEY
   max_rpm: 10
   max_rpd: 50
@@ -79,7 +79,7 @@ metrics:
 | Field | Type | Default | Constraint | Description |
 |---|---|---|---|---|
 | `provider` | string | `openrouter` | `openrouter`, `ollama` or `mock` | Judge backend. `mock` returns a fixed score and is meant for tests. |
-| `model` | string or null | provider default | none | `nvidia/nemotron-3-super-120b-a12b:free` for OpenRouter, `llama3.2` for Ollama. |
+| `model` | string or null | provider default | none | `nvidia/nemotron-3-ultra-550b-a55b:free` for OpenRouter, `llama3.2` for Ollama. |
 | `api_key_env` | string | `OPENROUTER_API_KEY` | none | Environment variable holding the OpenRouter key. |
 | `base_url` | string or null | `null` | none | Override the API base URL. Ollama also reads `OLLAMA_HOST`. |
 | `max_rpm` | integer | `10` | `>= 0` | Requests per minute and maximum concurrency. `0` disables the limit (concurrency falls back to 8). |

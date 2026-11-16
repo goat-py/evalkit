@@ -42,20 +42,22 @@ The 12 questions in `examples/qa-demo.jsonl` are sent to both retrievers. Faithf
 
 ## 5. Read the result
 
-Your numbers will differ, but the output looks like this:
+Your latency and judge scores will differ, but the output looks like this. In this demo the
+candidate (whole documents) is not better than the baseline (half-sized chunks), which is a
+valid result: the tool reports "worse" or "same" as readily as "better".
 
 ```text
-                  chunk-256 vs chunk-512
-┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
-┃ Metric       ┃ Baseline ┃ Candidate ┃ Delta   ┃ Verdict ┃
-┡━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
-│ Hit rate@3   │ 0.750    │ 0.917     │ +0.167  │ better  │
-│ MRR@3        │ 0.667    │ 0.833     │ +0.167  │ better  │
-│ Faithfulness │ 0.842    │ 0.908     │ +0.067  │ better  │
-│ Latency p50  │ 18.2 ms  │ 17.9 ms   │ -0.3 ms │ same    │
-│ Latency p95  │ 24.1 ms  │ 23.0 ms   │ -1.1 ms │ same    │
-└──────────────┴──────────┴───────────┴─────────┴─────────┘
-Candidate is better on 3 of 5 metrics, worse on 0.
+                   chunk-256 vs chunk-512
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃ Metric       ┃ Baseline ┃ Candidate ┃    Delta ┃ Verdict ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│ Hit rate@3   │    0.917 │     0.917 │   +0.000 │ same    │
+│ MRR@3        │    0.778 │     0.764 │   -0.014 │ worse   │
+│ Faithfulness │    0.875 │     0.875 │   +0.000 │ same    │
+│ Latency p50  │   7.1 ms │    7.3 ms │  +0.1 ms │ same    │
+│ Latency p95  │  30.3 ms │   15.2 ms │ -15.1 ms │ better  │
+└──────────────┴──────────┴───────────┴──────────┴─────────┘
+Candidate is better on 1 of 5 metrics, worse on 1.
 ```
 
 Below the table the tool prints the three worst questions for each metric, so you can see

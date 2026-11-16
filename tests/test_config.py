@@ -43,7 +43,7 @@ def test_valid_config(sample_dataset: tuple[Path, Path], tmp_path: Path) -> None
     cfg = load_config(str(write_config(tmp_path, dataset, corpus)))
     assert cfg.baseline.name == "a"
     assert cfg.metrics.k == 3
-    assert cfg.judge.model == "nvidia/nemotron-3-super-120b-a12b:free"
+    assert cfg.judge.model == "nvidia/nemotron-3-ultra-550b-a55b:free"
 
 
 def test_ollama_default_model(sample_dataset: tuple[Path, Path], tmp_path: Path) -> None:

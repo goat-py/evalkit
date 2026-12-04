@@ -1,16 +1,20 @@
-# EvalKit-Lite
+<h1 align="center">EvalKit-Lite</h1>
 
-> Local-first CLI for reproducible RAG evaluation. Not a platform. Not a dashboard. 500 lines that answer: **did it get better or worse?**
+<p align="center">
+  <b>Did your RAG change make it better or worse?</b><br>
+  A local-first CLI that compares two retriever versions in one command.
+</p>
 
-[![CI](https://github.com/your-username/evalkit-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/evalkit-lite/actions/workflows/ci.yml)
-[![PyPI version](https://img.shields.io/pypi/v/evalkit-lite)](https://pypi.org/project/evalkit-lite/)
-[![Python versions](https://img.shields.io/pypi/pyversions/evalkit-lite)](https://pypi.org/project/evalkit-lite/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-mkdocs--material-blue)](https://your-username.github.io/evalkit-lite/)
+<p align="center">
+  <a href="https://github.com/your-username/evalkit-lite/actions/workflows/ci.yml"><img src="https://github.com/your-username/evalkit-lite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
+</p>
 
-You describe a **baseline** and a **candidate** RAG retriever in YAML, run one command, and get a
-table with three answers: retrieval hit rate, faithfulness (LLM-as-judge), and latency. No cloud
-account, no dashboard, no subscription. Runs on a free OpenRouter model or a local Ollama model.
+Describe a **baseline** and a **candidate** retriever in one YAML file, run one command, and get a
+table with hit rate, MRR, faithfulness (LLM-as-judge) and latency, plus the three worst questions
+per metric. No cloud account, no dashboard, no subscription. Runs on a free OpenRouter model or a
+local Ollama model.
 
 ## Why not LangSmith?
 

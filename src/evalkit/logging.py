@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
+from rich.console import Console
 from rich.logging import RichHandler
 
 _ROOT_NAME = "evalkit"
@@ -41,7 +42,9 @@ def get_logger(name: str) -> logging.Logger:
     """
     root = logging.getLogger(_ROOT_NAME)
     if not root.handlers:
-        handler = RichHandler(show_path=False, rich_tracebacks=True, markup=False)
+        handler = RichHandler(
+            console=Console(stderr=True), show_path=False, rich_tracebacks=True, markup=False
+        )
         handler.setFormatter(logging.Formatter("%(message)s"))
         root.addHandler(handler)
         root.propagate = False

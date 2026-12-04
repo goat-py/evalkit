@@ -1,7 +1,7 @@
 # Installation
 
 EvalKit-Lite needs **Python 3.10 or newer**. The demo also needs either an
-[OpenRouter](how-to/openrouter.md) API key or [Ollama](how-to/ollama.md).
+[OpenRouter](../how-to/openrouter.md) API key or [Ollama](../how-to/ollama.md).
 
 ## pip
 

@@ -9,7 +9,7 @@ description = "Local-first CLI for reproducible RAG evaluation: did your pipelin
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Nikita K"}]
 keywords = ["rag", "evaluation", "llm", "retrieval", "faithfulness", "cli"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -51,9 +51,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-username/evalkit-lite"
-Documentation = "https://your-username.github.io/evalkit-lite/"
-Issues = "https://github.com/your-username/evalkit-lite/issues"
+Homepage = "https://github.com/goat-py/evalkit-lite"
+Documentation = "https://goat-py.github.io/evalkit-lite/"
+Issues = "https://github.com/goat-py/evalkit-lite/issues"
 
 [project.scripts]
 evalkit = "evalkit.cli:app"
@@ -84,6 +84,7 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 
 [tool.coverage.run]

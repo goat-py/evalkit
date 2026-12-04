@@ -8,7 +8,7 @@
 * Reference
     * [Configuration](reference/config.md)
     * [CLI](reference/cli.md)
-    * [API reference](api/SUMMARY.md)
+    * [API reference](api/)
 * Explanation
     * [Why EvalKit-Lite](explanation/why-evalkit.md)
     * [Metrics](explanation/metrics.md)
